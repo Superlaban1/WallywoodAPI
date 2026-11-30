@@ -1,4 +1,9 @@
 [
     {
+        "id": 1,
+        "userId": 1,
+        "posterId": 1452,
+        "numStars": 1,
+        "createdAt": "2026-11-30T00:00:00.000Z"
     }
 ]
