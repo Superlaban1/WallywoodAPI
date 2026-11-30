@@ -1,0 +1,47 @@
+{
+  "name": "wallywood",
+  "version": "1.0.0",
+  "description": "Wallywood Posters API ",
+  "homepage": "https://github.com/Superlaban1/WallywoodAPI#readme",
+  "bugs": {
+    "url": "https://github.com/Superlaban1/WallywoodAPI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Superlaban1/WallywoodAPI.git"
+  },
+  "author": "Mikkel Bach Christensen",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "npx prisma studio --url \"file://./dev.db/\"",
+    "prisma:seed": "npx prisma db seed",
+    "seed": "prisma db seed",
+    "reset": "prisma migrate reset"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "better-sqlite3@13.2.0": true
+  }
+}
