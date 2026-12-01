@@ -127,6 +127,27 @@ export class AuthController {
       return res.status(401).json({ message: "Invalid or expired token" });
     }
   };
+    requireAdmin = async (req: Request, res: Response, next: NextFunction) => {
+    if (!req.user) {
+      return res.status(401).json({ message: "Login required" });
+    }
+
+    try {
+      const user = await prisma.user.findUnique({
+        where: { id: req.user.id },
+        select: { role: true }
+      });
+
+      if (!user || user.role !== "ADMIN") {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      next();
+    } catch (error) {
+      console.error("Admin check failed:", error);
+      return res.status(500).json({ message: "Could not check user role" });
+    }
+  };
 }
 
 export const authController = new AuthController();

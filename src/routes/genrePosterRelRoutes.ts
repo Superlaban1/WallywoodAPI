@@ -4,9 +4,9 @@ import { genrePosterRelController } from "../controller/genrePosterRelController
 const router = Router()
 
 router.get('/', genrePosterRelController.getRecords);
-router.get('/:id', genrePosterRelController.getRecord);
+router.get('/:genreId/:posterId', genrePosterRelController.getRecord);
 router.post('/', genrePosterRelController.createRecord);
-router.put('/:id', genrePosterRelController.updateRecord);
-router.delete('/:id', genrePosterRelController.deleteRecord);
+router.put('/:genreId/:posterId', genrePosterRelController.updateRecord);
+router.delete('/:genreId/:posterId', genrePosterRelController.deleteRecord);
 
 export const genrePosterRelRouter = router

@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import e, { Request, Response } from "express";
+import { Request, Response } from "express";
 import { prisma } from "../prisma.js";
 
 class UserController{
