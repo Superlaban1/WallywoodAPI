@@ -1,7 +1,13 @@
 import express from "express";
+import { authRouter } from "./routes/authRoutes.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use("/api/auth", authRouter);
 
 app.get("/health", (_request, response) => {
   response.json({ status: "ok" });

@@ -66,11 +66,70 @@ export const JsonNull = runtime.JsonNull;
  * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
  */
 export const AnyNull = runtime.AnyNull;
-export const ModelName = {};
+export const ModelName = {
+    User: 'User',
+    Poster: 'Poster',
+    Genre: 'Genre',
+    GenrePosterRel: 'GenrePosterRel',
+    Cartline: 'Cartline',
+    UserRating: 'UserRating'
+};
 /**
  * Enums
  */
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
     Serializable: 'Serializable'
 });
+export const UserScalarFieldEnum = {
+    id: 'id',
+    firstname: 'firstname',
+    lastname: 'lastname',
+    email: 'email',
+    password: 'password',
+    role: 'role',
+    isActive: 'isActive',
+    createdAt: 'createdAt'
+};
+export const PosterScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    slug: 'slug',
+    description: 'description',
+    image: 'image',
+    width: 'width',
+    height: 'height',
+    price: 'price',
+    stock: 'stock',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const GenreScalarFieldEnum = {
+    id: 'id',
+    title: 'title',
+    slug: 'slug',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const GenrePosterRelScalarFieldEnum = {
+    genreId: 'genreId',
+    posterId: 'posterId'
+};
+export const CartlineScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    posterId: 'posterId',
+    quantity: 'quantity',
+    createdAt: 'createdAt'
+};
+export const UserRatingScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    posterId: 'posterId',
+    numStars: 'numStars',
+    createdAt: 'createdAt'
+};
+export const SortOrder = {
+    asc: 'asc',
+    desc: 'desc'
+};
 export const defineExtension = runtime.Extensions.defineExtension;

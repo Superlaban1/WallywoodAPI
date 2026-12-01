@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import { readFileSync } from "node:fs";
 import { prisma } from "../src/prisma.js";
+import bcrypt from "bcrypt";
 
 const seed = async () => {
     const cartlines = JSON.parse(
@@ -29,9 +30,14 @@ const seed = async () => {
     await prisma.genre.deleteMany();
     await prisma.user.deleteMany();
 
-    await prisma.user.createMany({ 
-        data: user 
-    });
+    for (const userData of user) {
+        await prisma.user.create({
+            data: {
+                ...userData,
+                password: await bcrypt.hash(userData.password, 10)
+            }
+        });
+    }
     await prisma.genre.createMany({ 
         data: genre 
     });
