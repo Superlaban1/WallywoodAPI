@@ -7,9 +7,9 @@ class CartlineController{
         try {
             const data = await prisma.cartline.create({
                 data: {
-                    userId,
-                    posterId,
-                    quantity
+                    userId: Number(userId),
+                    posterId: Number(posterId),
+                    quantity: Number(quantity)
                 }
             });
             res.status(201).json(data);
@@ -57,7 +57,11 @@ class CartlineController{
 
             const data = await prisma.cartline.update({
                 where: { id: Number(id) },
-                data: { userId, posterId, quantity }
+                data: {
+                    userId: userId === undefined ? undefined : Number(userId),
+                    posterId: posterId === undefined ? undefined : Number(posterId),
+                    quantity: quantity === undefined ? undefined : Number(quantity)
+                }
             });
             res.json(data);
         } catch (error) {

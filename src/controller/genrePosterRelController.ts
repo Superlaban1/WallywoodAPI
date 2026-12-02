@@ -7,8 +7,8 @@ class GenrePosterRelController{
         try {
             const data = await prisma.genrePosterRel.create({
                 data: {
-                    genreId,
-                    posterId
+                    genreId: Number(genreId),
+                    posterId: Number(posterId)
                 }
             });
             res.status(201).json(data);
@@ -65,7 +65,10 @@ class GenrePosterRelController{
 
             const data = await prisma.genrePosterRel.update({
                 where: { genreId_posterId: oldRelation },
-                data: { genreId: newGenreId, posterId: newPosterId }
+                data: {
+                    genreId: newGenreId === undefined ? undefined : Number(newGenreId),
+                    posterId: newPosterId === undefined ? undefined : Number(newPosterId)
+                }
             });
             res.json(data);
         } catch (error) {

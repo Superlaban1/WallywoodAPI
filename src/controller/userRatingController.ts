@@ -7,9 +7,9 @@ class UserRatingsController{
         try {
             const data = await prisma.userRating.create({
                 data: {
-                    userId,
-                    posterId,
-                    numStars
+                    userId: Number(userId),
+                    posterId: Number(posterId),
+                    numStars: Number(numStars)
                 }
             });
             res.status(201).json(data);
@@ -57,7 +57,11 @@ class UserRatingsController{
 
             const data = await prisma.userRating.update({
                 where: { id: Number(id) },
-                data: { userId, posterId, numStars }
+                data: {
+                    userId: userId === undefined ? undefined : Number(userId),
+                    posterId: posterId === undefined ? undefined : Number(posterId),
+                    numStars: numStars === undefined ? undefined : Number(numStars)
+                }
             });
             res.json(data);
         } catch (error) {

@@ -3,7 +3,12 @@ import { prisma } from "../prisma.js";
 
 class PosterController{
     createRecord = async (req: Request, res: Response) => {
-        const { name, slug, description, image, width, height, price, stock } = req.body;
+        const { name, slug, description, image, width, height, price, stock, genreIds } = req.body;
+
+        if (!Array.isArray(genreIds)) {
+            return res.status(400).json({ error: "genreIds must be an array" });
+        }
+
         try {
             const data = await prisma.poster.create({
                 data: {
@@ -11,10 +16,22 @@ class PosterController{
                     slug,
                     description,
                     image,
-                    width,
-                    height,
-                    price,
-                    stock
+                    width: Number(width),
+                    height: Number(height),
+                    price: Number(price),
+                    stock: Number(stock),
+                    genrePosterRels: {
+                        create: genreIds.map((genreId: string) => ({
+                            genre: {
+                                connect: { id: Number(genreId) }
+                            }
+                        }))
+                    }
+                },
+                include: {
+                    genrePosterRels: {
+                        include: { genre: true }
+                    }
                 }
             });
             res.status(201).json(data);
@@ -27,7 +44,12 @@ class PosterController{
         const { id } = req.params;
         try {
             const data = await prisma.poster.findUnique({
-                where: { id: Number(id) }
+                where: { id: Number(id) },
+                include: {
+                    genrePosterRels: {
+                        include: { genre: true }
+                    }
+                }
             });
             if (!data) {
                 res.status(404).json({ error: "Poster not found" });
@@ -41,7 +63,13 @@ class PosterController{
     }
     getRecords = async (req: Request, res: Response) => {
         try {
-            const data = await prisma.poster.findMany();
+            const data = await prisma.poster.findMany({
+                include: {
+                    genrePosterRels: {
+                        include: { genre: true }
+                    }
+                }
+            });
             res.json(data);
         } catch (error) {
             console.error(error);
@@ -50,7 +78,12 @@ class PosterController{
     }
     updateRecord = async (req: Request, res: Response) => {
         const { id } = req.params;
-        const { name, slug, description, image, width, height, price, stock } = req.body;
+        const { name, slug, description, image, width, height, price, stock, genreIds } = req.body;
+
+        if (genreIds !== undefined && !Array.isArray(genreIds)) {
+            return res.status(400).json({ error: "genreIds must be an array" });
+        }
+
         try {
             const existingPoster = await prisma.poster.findUnique({
                 where: { id: Number(id) }
@@ -67,10 +100,23 @@ class PosterController{
                     slug,
                     description,
                     image,
-                    width,
-                    height,
-                    price,
-                    stock
+                    width: width === undefined ? undefined : Number(width),
+                    height: height === undefined ? undefined : Number(height),
+                    price: price === undefined ? undefined : Number(price),
+                    stock: stock === undefined ? undefined : Number(stock),
+                    genrePosterRels: genreIds === undefined ? undefined : {
+                        deleteMany: {},
+                        create: genreIds.map((genreId: string) => ({
+                            genre: {
+                                connect: { id: Number(genreId) }
+                            }
+                        }))
+                    }
+                },
+                include: {
+                    genrePosterRels: {
+                        include: { genre: true }
+                    }
                 }
             });
             res.json(data);
