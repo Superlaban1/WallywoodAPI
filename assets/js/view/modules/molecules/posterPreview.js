@@ -1,8 +1,8 @@
 import { Image } from "../atoms/image"
 import { Button } from "../atoms/button"
 
-export const PosterPreview = async () => {
-    const response = await fetch("http://localhost:3000/api/posters/1452")
+export const PosterPreview = async (posterId) => {
+    const response = await fetch(`http://localhost:3000/api/posters/${posterId}`)
     if (!response.ok) {
         throw new Error(`Could not fetch poster: ${response.status}`)
     }
@@ -24,7 +24,8 @@ export const PosterPreview = async () => {
     preview.appendChild(name)
     preview.appendChild(description)
     preview.appendChild(genre)
-    preview.appendChild(Button())
+    preview.appendChild(Button("læs mere", null))
+    preview.appendChild(Button("favorit", null))
 
     return preview
 }
