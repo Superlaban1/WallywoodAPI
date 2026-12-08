@@ -1,51 +1,53 @@
-const buttonTypes = new Map([   
-["FORSIDE",{
-        text: "FORSIDE",
-        class: "button--header",
-    }],
-["plakater ",{
-        text: "plakater ",
-        class: "button--header",
-    }]
-["om os",{
-        text: "om os",
-        class: "button--header",
-    }]
-["kontakt-os",{
-        text: "kontakt os",
-        class: "button--header",
-    }]
-["login-header",{
-        text: "login",
-        class: "button--header",
-    }]
-["læs mere",{
-        text: "læs mere",
-        class: "button--primary",
-    }]
-["læg i kurv",{
-        text: "læg i kurv",
-        class: "button--primary",
-    }]
-["favorit",{
-        text: "img src='assets/images/heart-regular-full.svg' alt='favorit' class='button__icon'",
-        class: "button--primary",
-    }]
-["send",{
-        text: "Send",
-        class: "button--primary",
-    }]
-["annuller",{
-        text: "Annuller",
-        class: "button--primary",
-    }]
-["login", {
-        text: "Login",
-        class: "button--primary",
-    }]
-
+const buttonTypes = new Map([
+  ["home", {
+    text: "FORSIDE",
+    className: "button--header",
+  }],
+  ["posters", {
+    text: "plakater",
+    className: "button--header",
+  }],
+  ["about", {
+    text: "om os",
+    className: "button--header",
+  }],
+  ["contact", {
+    text: "kontakt os",
+    className: "button--header",
+  }],
+  ["header-login", {
+    text: "login",
+    className: "button--header",
+  }],
+  ["read-more", {
+    text: "læs mere",
+    className: "button--primary",
+  }],
+  ["basket", {
+    text: "læg i kurv",
+    className: "button--primary",
+  }],
+  ["favorite", {
+    text: "Favorit",
+    className: "button--primary",
+    icon: {
+      src: "assets/img/heart-regular-full.svg",
+      alt: "",
+    },
+  }],
+  ["send", {
+    text: "Send",
+    className: "button--primary",
+  }],
+  ["cancel", {
+    text: "Annuller",
+    className: "button--primary",
+  }],
+  ["login", {
+    text: "Login",
+    className: "button--primary",
+  }],
 ]);
-
 
 export const getButtonConfig = (type) => {
   const config = buttonTypes.get(type);
@@ -56,14 +58,3 @@ export const getButtonConfig = (type) => {
 
   return config;
 };
-
-
-
-
-/* how to use 
-const basketButton = Button("basket", () => {
-  handleAddToBasket();
-});
-*/
-
-
