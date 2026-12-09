@@ -4,19 +4,19 @@ const buttonTypes = new Map([
     className: "button--header",
   }],
   ["posters", {
-    text: "plakater",
+    text: "PLAKATER",
     className: "button--header",
   }],
   ["about", {
-    text: "om os",
+    text: "OM OS",
     className: "button--header",
   }],
   ["contact", {
-    text: "kontakt os",
+    text: "KONTAKT OS",
     className: "button--header",
   }],
   ["header-login", {
-    text: "login",
+    text: "LOGIN",
     className: "button--header",
   }],
   ["read-more", {
