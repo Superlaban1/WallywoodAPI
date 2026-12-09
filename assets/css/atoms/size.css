@@ -1,0 +1,7 @@
+:root {
+    --nav-size: medium;
+}
+
+.navSize {
+    font-size: var(--nav-size);
+}

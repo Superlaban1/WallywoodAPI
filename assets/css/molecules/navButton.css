@@ -1,1 +1,22 @@
-    
+@import "../atoms/color.css";
+@import "../atoms/border.css";
+@import "../atoms/font.css";
+@import "../atoms/size.css";
+@import "../atoms/typeStyle.css";
+
+.button--header {
+    font-family: var(--font-family);
+    font-size: var(--nav-size);
+    font-weight: var(--nav-font-weight);
+    color: var(--default-text);
+}
+
+.button--header.inactive {
+    color: var(--default-text);
+}
+
+.button--header.active,
+.button--header:hover {
+    color: var(--main-color);
+}
+

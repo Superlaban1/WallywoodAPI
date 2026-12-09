@@ -1,0 +1,23 @@
+:root {
+    --logo-font-weight: bold;
+    --nav-font-weight: 200;
+    --main-header-font-weight: 400;
+    --title-font-weight: 900;
+    --bodytext-font-weight: 300;
+}
+
+.logo {
+    font-weight: var(--logo-font-weight);
+}
+.nav {
+    font-weight: var(--nav-font-weight);
+}
+.main-header {
+    font-weight: var(--main-header-font-weight);
+}
+.title {
+    font-weight: var(--title-font-weight);
+}
+.bodytext {
+    font-weight: var(--bodytext-font-weight);
+}
