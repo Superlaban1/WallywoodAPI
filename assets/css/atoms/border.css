@@ -1,14 +1,19 @@
+:root {
+    --border-width: 1px;
+    --border-radius: 3px;
+}
+
 .border-bottom-only {
     border: none;
-    border-bottom: 1px solid var(--main-color);
+    border-bottom: var(--border-width) solid var(--main-color);
 }
 
 .border-top-only {
     border: none;
-    border-top: 1px solid var(--main-color);
+    border-top: var(--border-width) solid var(--main-color);
 }
 
 .border-rounded {
-    border: 1px solid var(--main-color);
-    border-radius: 3px;
+    border: var(--border-width) solid var(--main-color);
+    border-radius: var(--border-radius);
 }
