@@ -3,13 +3,14 @@ import { getButtonConfig } from "../../../model/typeButton.js";
 export const Button = (type, onClick) => {
   const config = getButtonConfig(type);
 
-  if (typeof onClick !== "function") {
-    throw new TypeError("Button requires an onClick function");
+  if (onClick !== undefined && typeof onClick !== "function") {
+    throw new TypeError("Button onClick must be a function");
   }
 
   const button = document.createElement("button");
 
   button.type = "button";
+  button.disabled = onClick === undefined;
   button.classList.add(config.className);
 
   if (config.icon) {
@@ -21,7 +22,10 @@ export const Button = (type, onClick) => {
   }
 
   button.append(document.createTextNode(config.text));
-  button.addEventListener("click", onClick);
+
+  if (onClick) {
+    button.addEventListener("click", onClick);
+  }
 
   return button;
 };
