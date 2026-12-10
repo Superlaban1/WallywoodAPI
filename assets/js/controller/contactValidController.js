@@ -1,4 +1,8 @@
-import { isEmailValid, isNameValid } from "../model/contactValidModel.js"
+import {
+    isEmailValid,
+    isNameValid,
+    isPasswordValid,
+} from "../model/contactValidModel.js"
 
 export const validateContact = (name, email) => {
     const nameIsValid = isNameValid(name)
@@ -8,5 +12,16 @@ export const validateContact = (name, email) => {
         isValid: nameIsValid && emailIsValid,
         nameIsValid,
         emailIsValid,
+    }
+}
+
+export const validateLogin = (email, password) => {
+    const emailIsValid = isEmailValid(email)
+    const passwordIsValid = isPasswordValid(password)
+
+    return {
+        isValid: emailIsValid && passwordIsValid,
+        emailIsValid,
+        passwordIsValid,
     }
 }

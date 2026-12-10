@@ -1,7 +1,8 @@
-import { SoMe } from "../molecules/SoMe"
-import { FooterInfo } from "../molecules/footerInfo"
+import { SoMe } from "../molecules/SoMe.js"
+import { FooterInfo } from "../molecules/footerInfo.js"
 export const Footer = () => {
     const footer = document.createElement("footer")
+    footer.classList.add("frontpage__footer")
     const social = document.createElement("div")
     social.className = "footer-right"
 
