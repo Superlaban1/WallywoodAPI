@@ -59,7 +59,7 @@ export async function renderPosters(posterId = null) {
         const grid = document.createElement("div");
         grid.classList.add("posters-page__grid");
 
-        let selectedGenre = "Adventure";
+        let selectedGenre = null;
         const renderProducts = () => {
             let visible = posters.filter((poster) =>
                 !selectedGenre || poster.genrePosterRels?.some(
