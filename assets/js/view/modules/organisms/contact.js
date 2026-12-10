@@ -38,7 +38,6 @@ export const Contact = () => {
 
     const status = document.createElement("p")
     status.classList.add("contact__status")
-    status.setAttribute("aria-live", "polite")
 
     const sendButton = Button("send", () => form.requestSubmit())
     const cancelButton = Button("cancel", () => {

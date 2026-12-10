@@ -46,7 +46,6 @@ export const Login = () => {
 
     const status = document.createElement("p")
     status.classList.add("login__status")
-    status.setAttribute("aria-live", "polite")
 
     actions.append(
         Button("login", () => {
