@@ -17,16 +17,19 @@ export const Product = (poster) => {
   const name = document.createElement("h3");
   name.textContent = poster.name;
 
+  const detailsLink = document.createElement("a");
+  detailsLink.classList.add("product__details-link");
+  detailsLink.href = `#poster/${poster.id}`;
+  detailsLink.append(image, name);
+
   const price = document.createElement("p");
   price.textContent = formatPrice.format(Number(poster.price));
 
-  product.append(
-    image,
-    name,
-    price,
-    Button("basket"),
-    Button("favorite"),
-  );
+  const actions = document.createElement("div");
+  actions.classList.add("product__actions");
+  actions.append(Button("basket"), Button("favorite"));
+
+  product.append(detailsLink, price, actions);
 
   return product;
 };

@@ -17,7 +17,9 @@ export const FullPoster = (poster) => {
   name.textContent = poster.name;
 
   const description = document.createElement("p");
-  description.textContent = poster.description;
+  description.textContent = new DOMParser()
+    .parseFromString(poster.description, "text/html")
+    .body.textContent.trim();
 
   const size = document.createElement("p");
   size.textContent = `Størrelse: ${poster.width} × ${poster.height} cm`;
