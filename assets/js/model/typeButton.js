@@ -28,7 +28,7 @@ const buttonTypes = new Map([
     className: "button--primary",
   }],
   ["favorite", {
-    text: "Favorit",
+    text: "",
     className: "button--primary",
     icon: {
       src: "assets/img/heart-regular-full.svg",

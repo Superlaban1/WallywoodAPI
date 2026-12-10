@@ -6,3 +6,7 @@ export const isEmailValid = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     return typeof email === "string" && emailRegex.test(email.trim())
 }
+
+export const isPasswordValid = (password) => {
+    return typeof password === "string" && password.length > 0
+}
