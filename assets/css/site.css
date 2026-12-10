@@ -3,4 +3,6 @@
 @import "./atoms/font.css";
 @import "./atoms/size.css";
 @import "./atoms/typeStyle.css";
+@import "./atoms/image.css";
 @import "./molecules/navButton.css";
+@import "./molecules/posterButton.css";

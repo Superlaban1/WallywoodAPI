@@ -1,0 +1,15 @@
+.image--full { 
+    width: 100%;
+    height: auto;
+}
+/*for full info poster*/
+.image--half {
+    width: 50%;
+    height: auto;
+}
+/*for multi poster*/
+.image--three-quarters {
+    width: 75%;
+    height: auto;
+}
+/*for frontsite*/

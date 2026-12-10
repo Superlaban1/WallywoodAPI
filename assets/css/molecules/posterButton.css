@@ -3,3 +3,10 @@
 @import "../atoms/font.css";
 @import "../atoms/size.css";
 @import "../atoms/typeStyle.css";
+
+.button--primary {
+    background-color: var(--supplementary-color);
+    border: var(--border-width) solid var(--tetriary-color);
+    border-radius: var(--border-radius);
+    color: var(--default-text);
+}
